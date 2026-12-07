@@ -19,7 +19,7 @@ project(FastPFOR CXX C)
 set(PROJECT_URL "https://github.com/fast-pack/FastPFOR")
 set(PROJECT_DESCRIPTION "The FastPFOR C++ library: Fast integer compression")
 # Need to bump this when we release a new version.
-set(PROJECT_VERSION "0.5.1")
+set(PROJECT_VERSION "0.5.2")
 
 include(DetectCPUFeatures)
 include("${CMAKE_CURRENT_SOURCE_DIR}/cmake_modules/environment.cmake")
@@ -194,7 +194,8 @@ if(FASTPFOR_WITH_TEST)
     unittest/test_fastpfor.cpp
     unittest/test_simple8b.cpp
     unittest/test_simple16.cpp
-    unittest/test_variablebyte.cpp)
+    unittest/test_variablebyte.cpp
+    unittest/test_vsencoding.cpp)
   target_link_libraries(FastPFOR_unittest gtest FastPFOR)
   enable_testing()
   add_test("FastPFOR_unittest" FastPFOR_unittest)
